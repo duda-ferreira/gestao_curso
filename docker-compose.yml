@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+    postgres:
+        image: postgres:17
+        container_name: curso_postgres
+        restart: unless-stopped
+        ports:
+        - "5434:5432"
+        environment:
+          POSTGRES_USER: admin
+          POSTGRES_PASSWORD: admin
+          POSTGRES_DB: db_curso
+        volumes:
+        - postgres_data:/var/lib/postgresql/data
+        - ./initdb:/docker-entrypoint-initdb.d
+
+volumes:
+    postgres_data:
